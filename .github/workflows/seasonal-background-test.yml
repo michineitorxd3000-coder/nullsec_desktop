@@ -5,6 +5,7 @@ on:
       - feature/seasonal-background
     paths:
       - "seasonal/**"
+      - "seasonal-background.js"
       - ".github/workflows/seasonal-background-test.yml"
 jobs:
   test:
