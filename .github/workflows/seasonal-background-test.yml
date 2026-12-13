@@ -15,4 +15,4 @@ jobs:
         with:
           node-version: 20
       - name: Run Glyph Worlds regression tests
-        run: node seasonal/test.js
+        run: node seasonal/test.cjs
