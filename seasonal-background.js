@@ -18,7 +18,7 @@
   function ensureUI() {
     var style=document.createElement("style"); style.id="nullsec-seasonal-style";
     style.textContent=
-      "#nullsec-seasonal-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none;image-rendering:auto}" +
+      "#nullsec-seasonal-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:1;pointer-events:none;image-rendering:auto}" +
       "body.nullsec-seasonal-active #matrix-rain{opacity:0!important;visibility:hidden!important}" +
       "#nullsec-seasonal-info{position:fixed;left:24px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:8;pointer-events:none;padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(5,8,14,.48);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font:600 11px/1.5 'Rajdhani',sans-serif;letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 12px #000;max-width:min(78vw,340px)}" +
       "#nullsec-seasonal-info strong{display:block;font:700 17px/1.25 'Orbitron',sans-serif;letter-spacing:1.5px}" +
