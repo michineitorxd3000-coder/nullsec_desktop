@@ -42,7 +42,7 @@
     label.textContent=event?TITLES[scene]:TITLES[season]+" SEASON";
     var dateText=new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric"}).format(now);
     detail.textContent=(event?"SPECIAL EVENT  •  ":"CURRENT SEASON  •  ")+dateText;
-    if(force||scene!==activeScene){controller.setScene(scene,2.2);activeScene=scene;}
+    if(force||controller.current()!==scene){controller.setScene(scene,2.2);activeScene=scene;}
   }
   function start() {
     if(stopped)return;
