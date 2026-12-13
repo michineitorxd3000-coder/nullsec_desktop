@@ -14,5 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check background controller syntax
+        run: node --check seasonal-background.js
       - name: Run Glyph Worlds regression tests
         run: node seasonal/test.cjs
