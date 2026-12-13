@@ -1,0 +1,24 @@
+name: Seasonal background tests
+on:
+  push:
+    branches:
+      - release-v2.1.0-clean
+    paths:
+      - "seasonal/**"
+      - "seasonal-background.js"
+      - "index.html"
+      - ".github/workflows/seasonal-background-test.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check background controller syntax
+        run: node --check seasonal-background.js
+      - name: Check seasonal engine syntax
+        run: for file in seasonal/core/*.js seasonal/scenes/*.js; do node --check "$file"; done
+      - name: Run Glyph Worlds regression tests
+        run: node seasonal/test.cjs
