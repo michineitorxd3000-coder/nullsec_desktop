@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* test.js — headless self-test: (1) date helper, (2) browser loop with a mocked DOM, (3) every scene renders non-blank frames. */
 'use strict';
-var fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'), fails = 0;
+var fs = require('fs'), path = require('path'), root = __dirname, fails = 0;
 function ok(c, m) { if (!c) { fails++; console.log('FAIL ' + m); } else console.log('ok   ' + m); }
 // ---- mock browser
 var rafQueue = [], now = 0;
