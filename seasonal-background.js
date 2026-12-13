@@ -55,7 +55,7 @@
       controller=GlyphWorlds.mount(canvas,first,{fps:30,speed:1,fade:2.2});
       activeScene=first; refreshDate(false);
       timer=window.setInterval(function(){refreshDate(false);},60000);
-      visibilityHandler=function(){if(!controller)return;if(document.hidden)controller.stop();else controller.start();};
+      visibilityHandler=function(){if(!controller)return;if(document.hidden)controller.stop();else{controller.start();refreshDate(false);}};
       document.addEventListener("visibilitychange",visibilityHandler);
     }).catch(function(error){
       console.error("[Nullsec Seasonal Background]",error);
