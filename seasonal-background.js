@@ -7,6 +7,14 @@
   var CORE = ["core/glyphs.js","core/engine.js","core/props.js","core/forest.js","core/fireworks.js","core/calendar.js"];
   var SCENES = ["scenes/spring.js","scenes/summer.js","scenes/autumn.js","scenes/winter.js","scenes/christmas.js","scenes/halloween.js","scenes/thanksgiving.js","scenes/newyear.js","scenes/july4.js","scenes/valentine.js"];
   var TITLES = {spring:"SPRING",summer:"SUMMER",autumn:"AUTUMN",winter:"WINTER",christmas:"CHRISTMAS",halloween:"HALLOWEEN",thanksgiving:"THANKSGIVING",newyear:"NEW YEAR'S EVE",july4:"INDEPENDENCE DAY",valentine:"VALENTINE'S DAY"};
+  var ALLOWED_SCENES = Object.keys(TITLES);
+  function previewScene() {
+    try {
+      var value = new URLSearchParams(window.location.search).get("seasonal");
+      return value && ALLOWED_SCENES.indexOf(value.toLowerCase()) !== -1 ? value.toLowerCase() : "";
+    } catch (_) { return ""; }
+  }
+  var forcedScene = previewScene();
   var canvas,label,detail,controller,activeScene="",stopped=false,timer=0,visibilityHandler;
   function addScript(path) {
     return new Promise(function(resolve,reject){
@@ -38,10 +46,10 @@
   }
   function refreshDate(force) {
     if(!window.GlyphWorlds||!GlyphWorlds.calendar||!controller)return;
-    var now=new Date(),season=seasonFor(now),scene=GlyphWorlds.calendar.sceneFor(now),event=scene!==season;
-    label.textContent=event?TITLES[scene]:TITLES[season]+" SEASON";
+    var now=new Date(),season=seasonFor(now),scheduled=GlyphWorlds.calendar.sceneFor(now),scene=forcedScene||scheduled,event=scene!==season;
+    label.textContent=forcedScene?TITLES[scene]+" PREVIEW":(event?TITLES[scene]:TITLES[season]+" SEASON");
     var dateText=new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric"}).format(now);
-    detail.textContent=(event?"SPECIAL EVENT  •  ":"CURRENT SEASON  •  ")+dateText;
+    detail.textContent=(forcedScene?"MANUAL PREVIEW  •  ":event?"SPECIAL EVENT  •  ":"CURRENT SEASON  •  ")+dateText;
     if(force||controller.current()!==scene){controller.setScene(scene,2.2);activeScene=scene;}
   }
   function start() {
@@ -51,11 +59,12 @@
     CORE.concat(SCENES).forEach(function(file){chain=chain.then(function(){return addScript(file);});});
     chain.then(function(){
       if(stopped||!window.GlyphWorlds||!GlyphWorlds.mount)return;
-      var first=GlyphWorlds.calendar.sceneFor(new Date());
+      var first=forcedScene||GlyphWorlds.calendar.sceneFor(new Date());
       controller=GlyphWorlds.mount(canvas,first,{fps:30,speed:1,fade:2.2});
       activeScene=first; refreshDate(false);
       timer=window.setInterval(function(){refreshDate(false);},60000);
-      visibilityHandler=function(){if(!controller)return;if(document.hidden)controller.stop();else{controller.start();refreshDate(false);}};
+      // GlyphWorlds.mount owns animation pause/resume; this listener only refreshes the date label.
+      visibilityHandler=function(){if(!document.hidden)refreshDate(false);};
       document.addEventListener("visibilitychange",visibilityHandler);
     }).catch(function(error){
       console.error("[Nullsec Seasonal Background]",error);

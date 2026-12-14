@@ -90,3 +90,14 @@
 ## Publication status and remaining limitations
 
 The static frontend is deployed and future pushes to `main` trigger deployment automatically. This is not a production runtime certification: no live desktop/mobile browser FPS benchmark or end-to-end sound playback test was run in this pass. Third-party app availability and compatibility remain controlled by their providers. GitHub Pages does not host the Ollama backend; Ciri still requires Ollama on the visitor's own device or a separately hosted backend.
+
+
+## Seasonal background integration — 2026-12-13
+
+- Added the calendar-driven Glyph Worlds background controller and all ten local scenes: spring, summer, autumn, winter, Christmas, Halloween, Thanksgiving, New Year's Eve, July 4, and Valentine's Day.
+- The active homepage loads `seasonal-background.js`; the older standalone `christmas-room.js` remains in the repository but is not loaded by the homepage.
+- Christmas is scheduled for December 18–26. The current season remains Winter outside holiday windows.
+- Added manual scene previews with `?seasonal=christmas`, `?seasonal=winter`, and the other registered scene IDs. Remove the query parameter to restore automatic calendar selection.
+- Removed duplicate visibility pause/resume calls in the wrapper; the Glyph Worlds engine owns animation lifecycle, while the wrapper refreshes the date label when a tab becomes visible.
+- Regression tests cover the Christmas window boundaries, current-season fallback, all ten scene registrations, scene rendering, transitions, and hidden-tab pause/resume.
+- GitHub Pages deployment still requires the repository Pages setting to be enabled with **GitHub Actions** as its source. The workflow cannot provision this setting using the default `GITHUB_TOKEN`; repository settings access is required.

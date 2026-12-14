@@ -18,6 +18,18 @@ Nullsec is a web experience, not a replacement for Windows, macOS, Linux, or Chr
 
 Features can change between versions. Some apps and integrations may require an internet connection, browser permissions, external services, or additional software.
 
+## Seasonal and holiday backgrounds
+
+Nullsec includes ten animated Glyph Worlds scenes: Spring, Summer, Autumn, Winter, Christmas, Halloween, Thanksgiving, New Year's Eve, Independence Day, and Valentine's Day. The background follows the visitor's local calendar automatically. Christmas is scheduled for December 18–26; outside that window, the current season is shown.
+
+To preview a scene at any time, add a supported scene name to the URL. For example:
+
+- [Christmas preview](https://michineitorxd3000-coder.github.io/nullsec_desktop/?seasonal=christmas)
+- [Winter preview](https://michineitorxd3000-coder.github.io/nullsec_desktop/?seasonal=winter)
+- [Halloween preview](https://michineitorxd3000-coder.github.io/nullsec_desktop/?seasonal=halloween)
+
+Remove the `seasonal` query parameter to return to automatic calendar selection. The preview parameter changes only the background scene; it does not change the device date or event schedule.
+
 ## Download Nullsec
 
 ### Option 1 — Download the ZIP (no Git required)
@@ -99,7 +111,7 @@ A shared online AI service requires a separately hosted backend and server-side 
 
 ## Hosting and GitHub Pages
 
-Nullsec can be hosted as a static website. The repository is configured for GitHub Pages deployment from its workflow. The public site is:
+Nullsec can be hosted as a static website. The repository includes a GitHub Actions deployment workflow. GitHub Pages must be enabled for this repository with **GitHub Actions** selected as the publishing source before the workflow can publish. The public site is:
 
 **https://michineitorxd3000-coder.github.io/nullsec_desktop/**
 

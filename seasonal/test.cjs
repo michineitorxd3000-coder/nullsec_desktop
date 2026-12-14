@@ -20,9 +20,10 @@ function d(y, m, dd) { return new Date(y, m - 1, dd); }
 ok(C.easter(2027).getMonth() === 2 && C.easter(2027).getDate() === 28, 'Easter 2027 = March 28');
 ok(C.easter(2026).getMonth() === 3 && C.easter(2026).getDate() === 5, 'Easter 2026 = April 5');
 ok(C.thanksgiving(2026).getDate() === 26 && C.thanksgiving(2027).getDate() === 25, 'Thanksgiving 2026 = Nov 26, 2027 = Nov 25');
-[[d(2026, 10, 31), 'halloween'], [d(2026, 12, 25), 'christmas'], [d(2026, 12, 31), 'newyear'], [d(2027, 1, 1), 'newyear'], [d(2026, 7, 4), 'july4'], [d(2027, 2, 14), 'valentine'], [d(2026, 11, 26), 'thanksgiving'],
+[[d(2026, 10, 31), 'halloween'], [d(2026, 12, 18), 'christmas'], [d(2026, 12, 25), 'christmas'], [d(2026, 12, 26), 'christmas'], [d(2026, 12, 17), 'winter'], [d(2026, 12, 31), 'newyear'], [d(2027, 1, 1), 'newyear'], [d(2026, 7, 4), 'july4'], [d(2027, 2, 14), 'valentine'], [d(2026, 11, 26), 'thanksgiving'],
  [d(2026, 4, 15), 'spring'], [d(2026, 8, 1), 'summer'], [d(2026, 10, 2), 'autumn'], [d(2027, 1, 20), 'winter']].forEach(function (c) { ok(C.sceneFor(c[0]) === c[1], c[0].toDateString() + ' -> ' + c[1]); });
-ok(C.sceneFor(d(2026, 12, 11)) === 'winter', 'today (Dec 11) -> winter');
+ok(C.sceneFor(d(2026, 12, 13)) === 'winter', 'Dec 13 -> winter (Christmas preview can be forced with ?seasonal=christmas)');
+ok(['spring','summer','autumn','winter','christmas','halloween','thanksgiving','newyear','july4','valentine'].every(function (id) { return !!G.scenes[id]; }), 'all ten seasonal and holiday scenes are registered');
 // ---- browser loop with a fake canvas
 var puts = 0, canvas = { width: 0, height: 0, getContext: function () { return { putImageData: function () { puts++; } }; } };
 var ctl = G.mount(canvas, 'spring');
