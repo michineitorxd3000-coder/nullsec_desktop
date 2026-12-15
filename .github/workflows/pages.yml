@@ -2,7 +2,7 @@ name: Deploy Nullsec to GitHub Pages
 
 on:
   push:
-    branches: [release-v2.1.0-clean]
+    branches: [release-v2.1.0-clean, redesign/3.0-modern-foundation]
   workflow_dispatch:
 
 permissions:
