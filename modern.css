@@ -1,0 +1,223 @@
+/* NULLSEC 3.0 — Modern visual foundation
+   Preview-only theme. Keeps existing layout and app behavior intact.
+   This file changes presentation only; app implementations require separate provenance review.
+*/
+:root {
+  --glass-bg: rgba(27, 31, 40, .82);
+  --glass-border: rgba(255,255,255,.10);
+  --accent-main: #8aa8ff;
+  --font-main: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-header: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --bg-page: #111318;
+  --bg-window: rgba(25,29,38,.97);
+  --dark-gray: #171b23;
+  --mid-gray: #222834;
+  --user-gray: #30394a;
+  --text-white: #f4f6fb;
+  --text-muted: #a2aabc;
+  --nullsec-accent: #8aa8ff;
+  --nullsec-accent-soft: rgba(138,168,255,.14);
+  --nullsec-panel: rgba(26,30,39,.88);
+  --nullsec-line: rgba(255,255,255,.10);
+}
+html, body {
+  background-color: #111318;
+  color: #f4f6fb;
+  font-family: var(--font-main);
+  text-shadow: none !important;
+}
+body { background: #111318; }
+*, *::before, *::after { text-shadow: none !important; }
+::selection { background: rgba(138,168,255,.35); color: #fff; }
+#matrix-rain, #fps-counter, .nullsec-dot-logo { display: none !important; }
+body::after { display: none !important; }
+
+/* Calm, minimal entry experience */
+#boot-layer {
+  background: radial-gradient(ellipse at 50% 38%, rgba(138,168,255,.12), transparent 42%), #111318 !important;
+}
+#boot-grid, #boot-runtime, #boot-hold-hint { display: none !important; }
+.boot-logo {
+  color: #f4f6fb !important;
+  font-family: var(--font-header) !important;
+  font-size: clamp(2.5rem, 6vw, 4rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.065em !important;
+}
+.boot-sub {
+  color: #a2aabc !important;
+  font-family: var(--font-main) !important;
+  font-size: .78rem !important;
+  letter-spacing: .16em !important;
+}
+.boot__hint { color: #788397 !important; font-family: var(--font-main) !important; letter-spacing: 0 !important; }
+#boot-btn {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: #8aa8ff !important;
+  color: #111827 !important;
+  box-shadow: 0 8px 24px rgba(80,112,200,.22) !important;
+  font: 650 14px var(--font-main) !important;
+  letter-spacing: 0 !important;
+  padding: 13px 26px !important;
+}
+#boot-btn:hover { background: #a9bdff !important; box-shadow: 0 10px 28px rgba(80,112,200,.28) !important; }
+
+/* Home: preserve the current composition; update only its visual language */
+#home-launcher { color: #f4f6fb; font-family: var(--font-main); }
+.home-brand-name {
+  font-family: var(--font-header) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.07em !important;
+  color: #f4f6fb !important;
+}
+.home-brand-sub {
+  color: #a2aabc !important;
+  font-family: var(--font-main) !important;
+  font-weight: 600 !important;
+  letter-spacing: .14em !important;
+}
+.home-search-wrap {
+  background: rgba(30,35,46,.86) !important;
+  border: 1px solid var(--nullsec-line) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.12) !important;
+  color: #aeb8ca !important;
+}
+.home-search-wrap input {
+  color: #f4f6fb !important;
+  font-family: var(--font-main) !important;
+}
+.home-search-wrap input::placeholder { color: #8792a6 !important; }
+
+/* Date and quick-access cards */
+#hud-top { text-shadow: none !important; }
+.hud-day {
+  color: rgba(244,246,251,.82) !important;
+  font: 650 clamp(1.2rem, 2.8vw, 2.2rem)/1.1 var(--font-main) !important;
+  letter-spacing: .08em !important;
+}
+#right-sidebar { gap: 16px !important; }
+.sidebar__title {
+  color: #a2aabc !important;
+  font: 650 11px var(--font-main) !important;
+  letter-spacing: .08em !important;
+  text-transform: none !important;
+}
+.sidebar__title::before, .sidebar__card::before { content: none !important; display: none !important; }
+.sidebar__card {
+  background: var(--nullsec-panel) !important;
+  border: 1px solid var(--nullsec-line) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.16) !important;
+  backdrop-filter: blur(18px);
+}
+.sidebar__card:hover {
+  background: rgba(37,43,56,.96) !important;
+  border-color: rgba(138,168,255,.38) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 32px rgba(0,0,0,.2) !important;
+}
+.sidebar__info strong, .txt-highlight { color: #f4f6fb !important; font-weight: 650 !important; }
+.sidebar__info small, .sidebar__chevron { color: #a2aabc !important; }
+
+/* Dock, app icons, folders and menus */
+#dock-container {
+  background: rgba(25,29,38,.86) !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,.24) !important;
+  backdrop-filter: blur(22px) saturate(135%) !important;
+}
+.dock-item:hover {
+  background: rgba(138,168,255,.14) !important;
+  box-shadow: none !important;
+  transform: translateY(-3px) !important;
+}
+.dock-sep { background: rgba(255,255,255,.16) !important; }
+.d-label { color: #f4f6fb !important; font-weight: 550 !important; }
+.desktop-app:hover .d-icon { filter: drop-shadow(0 5px 12px rgba(0,0,0,.28)) !important; }
+.desktop-app.expanded-folder, .os-menu, #app-drawer {
+  background: rgba(25,29,38,.97) !important;
+  border: 1px solid var(--nullsec-line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.34) !important;
+  backdrop-filter: blur(24px) !important;
+}
+.folder-header { color: #f4f6fb !important; border-color: var(--nullsec-line) !important; }
+.folder-header::before, .pinned-header h3::before { content: none !important; }
+.f-app span, .pinned-item span, .drawer-item span { color: #dce2ee !important; }
+.pinned-item:hover, .drawer-item:hover { background: var(--nullsec-accent-soft) !important; filter: none !important; }
+
+/* App surfaces: keep existing behavior, remove terminal styling */
+.window {
+  background: #171b23 !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  box-shadow: 0 18px 55px rgba(0,0,0,.28) !important;
+}
+.win-header {
+  background: rgba(27,31,40,.96) !important;
+  border-bottom: 1px solid var(--nullsec-line) !important;
+}
+.win-title { color: #dce2ee !important; font: 650 12px var(--font-main) !important; letter-spacing: 0 !important; }
+.win-title::before { content: none !important; }
+.btn-min { background: #414958 !important; border-color: transparent !important; }
+.btn-close { background: #596273 !important; border-color: transparent !important; }
+.os-context-menu {
+  background: #202632 !important;
+  border: 1px solid var(--nullsec-line) !important;
+  border-radius: 13px !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,.3) !important;
+}
+.ctx-item { color: #e7ebf3 !important; border-radius: 8px !important; }
+.ctx-item:hover { background: var(--nullsec-accent-soft) !important; color: #fff !important; }
+.ctx-item:hover i { color: #a9bdff !important; }
+.ctx-separator { background: var(--nullsec-line) !important; }
+
+/* Ciri, media controls, dialogs and notifications */
+#ciri-backdrop { background: rgba(8,11,17,.58) !important; }
+#ciri-window, #cine-noti, .modal__content, .faq-box, #wallpaper-menu {
+  background: rgba(27,31,40,.97) !important;
+  border: 1px solid var(--nullsec-line) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.32) !important;
+}
+#status-pill, #bottom-wrapper, #mode-toggle, .message.ciri, .message.user, .message pre, details.thought-process {
+  background: #222834 !important;
+  border: 1px solid var(--nullsec-line) !important;
+  color: #e7ebf3 !important;
+  border-radius: 13px !important;
+}
+.message.user { background: rgba(138,168,255,.16) !important; }
+#chat-input, #chat-input::placeholder { color: #e7ebf3 !important; font-family: var(--font-main) !important; }
+#mode-toggle { color: #c7d1e2 !important; }
+#mode-toggle:hover, #mode-toggle.live-active { background: #8aa8ff !important; color: #111827 !important; border-color: #8aa8ff !important; }
+#action-orb { background: #8aa8ff !important; box-shadow: 0 5px 16px rgba(80,112,200,.25) !important; }
+#action-orb:hover { box-shadow: 0 8px 22px rgba(80,112,200,.32) !important; }
+.title { color: #f4f6fb !important; }
+.artist, .time-wrapper, .ctrl-btn { color: #a2aabc !important; }
+.progress-bg { background: #3a4353 !important; }
+.progress-fill { background: #8aa8ff !important; box-shadow: none !important; }
+.play-pause-btn { background: #8aa8ff !important; color: #111827 !important; box-shadow: none !important; }
+.action-btn { background: #303848 !important; border-color: transparent !important; color: #dce2ee !important; }
+.modal__header, .faq-header h2, .config__main-header, .config__category, .config__text strong, .config__icon {
+  color: #e7ebf3 !important;
+  font-family: var(--font-main) !important;
+  letter-spacing: 0 !important;
+}
+.modal__content, .faq-box, .config__card, .toast-notification, .mobile-box {
+  border-color: var(--nullsec-line) !important;
+  border-radius: 14px !important;
+}
+.modal__header, .faq-header, .config__main-header { border-color: var(--nullsec-line) !important; }
+.modal__btn { background: #8aa8ff !important; color: #111827 !important; border: 0 !important; border-radius: 10px !important; }
+.toast-notification { background: #202632 !important; box-shadow: 0 12px 34px rgba(0,0,0,.25) !important; }
+.toast-title { color: #f4f6fb !important; }
+.toast-body { color: #c0c8d6 !important; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid #8aa8ff !important;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
