@@ -2,16 +2,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="nullsec-build" content="20261213-v2.1.0-clean">
+  <meta name="nullsec-build" content="20261214-modern-preview">
   <meta name="nullsec-version" content="2.1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Nullsec Desktop v2.1</title>
+  <title>Nullsec — Modern Preview</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css?v=20261210-perf-33">
-  <link rel="stylesheet" href="terminal.css?v=20261210-perf-33">
+  <link rel="stylesheet" href="modern.css?v=20261214-preview-1">
 <style>
 .home-brand-name{position:relative;display:flex;align-items:center;justify-content:center;min-height:70px;line-height:1}
 .nullsec-dot-logo{position:fixed;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2;overflow:hidden}
@@ -36,18 +36,18 @@
   </div>
   <div id="boot-content">
     <h1 class="boot-logo">nullsec</h1>
-    <p class="boot-sub">NULLSEC DESKTOP v2.1 // MOBILE READY</p>
-    <button id="boot-btn" onclick="startBootSequence()" tabindex="1">Enter nullsec</button>
+    <p class="boot-sub">A PERSONAL DIGITAL WORKSPACE</p>
+    <button id="boot-btn" onclick="startBootSequence()" tabindex="1">Open Nullsec</button>
     <div class="boot__hint">Press Enter twice to skip • Hold for 2.5 seconds on mobile</div>
   </div>
   <div id="boot-runtime" aria-live="polite">
-    <div class="boot-runtime-brand">NULLSEC // SYSTEM INITIALIZATION</div>
-    <div id="boot-statusline">ESTABLISHING SECURE WORKSPACE</div>
+    <div class="boot-runtime-brand">NULLSEC WORKSPACE</div>
+    <div id="boot-statusline">Preparing your workspace</div>
     <div class="boot-progress"><span id="boot-progress-fill"></span></div>
-    <div class="boot-runtime-meta"><span>CORE SERVICES</span><span id="boot-percent">00%</span></div>
+    <div class="boot-runtime-meta"><span>READY</span><span id="boot-percent">00%</span></div>
   </div>
   <div id="boot-hold-hint" aria-hidden="true">
-    <span>HOLD DETECTED // RELEASE TO CANCEL</span>
+    <span>HOLD TO SKIP</span>
     <div class="boot-hold-meter"><i></i></div>
   </div>
 </section>
@@ -130,7 +130,7 @@
 <aside id="ciri-window" aria-label="Ciri AI Assistant">
   <div id="ciri-boot-screen">
     <div id="boot-ciri-text" class="boot-ciri">CIRI.</div>
-    <div id="boot-sub-text" class="boot-sub">nullsec HUB SOFTWARES</div>
+    <div id="boot-sub-text" class="boot-sub">NULLSEC ASSISTANT</div>
     <div id="boot-loader" class="boot-loader">
       <div id="boot-spinner" class="spinner"></div>
       <div id="boot-status-text" class="boot-status">Connecting to local Ollama...</div>
@@ -203,11 +203,10 @@
   <article class="modal__content">
     <h2 class="modal__header">UPDATE LOG v2.1</h2>
     <ul class="modal__list">
-      <li>Matrix rain background engine.</li>
-      <li>Removed legacy wallpaper system.</li>
-      <li>Terminal theme across entire OS.</li>
-      <li>Face background layer.</li>
-      <li>Added Taskbar Pin/Unpin capability for all apps.</li>
+      <li>Modern visual foundation preview.</li>
+      <li>Cleaner typography and neutral surfaces.</li>
+      <li>Reduced visual effects and decorative clutter.</li>
+      <li>Existing home layout and app behavior preserved.</li>
     </ul>
     <button class="modal__btn" onclick="document.getElementById('update-modal').style.display='none'">Dismiss</button>
   </article>
