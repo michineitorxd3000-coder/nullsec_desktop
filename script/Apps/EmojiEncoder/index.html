@@ -9,6 +9,31 @@
 main{max-width:780px;margin:auto}.head{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px}.brand{font-size:20px;font-weight:900;letter-spacing:.15em;color:#fff}.brand span{color:var(--green)}.status{font-size:10px;letter-spacing:.1em;color:var(--muted)}h1{font-size:clamp(22px,4vw,30px);letter-spacing:.04em;color:var(--green);margin:23px 0 7px;text-shadow:0 0 16px #00ff9d33}.intro{color:#8ab49a;font-size:12px;line-height:1.6;margin:0 0 20px}.panel{border:1px solid var(--line);background:#08110c;padding:clamp(14px,2.6vw,22px);box-shadow:0 12px 35px #0007}.mode{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 auto 18px;color:var(--mint);font-size:12px}.switch{position:relative;width:44px;height:23px;display:inline-block}.switch input{opacity:0;width:0;height:0}.track{position:absolute;inset:0;border:1px solid #276044;background:#07100b;cursor:pointer;transition:.2s}.track:before{content:"";position:absolute;width:15px;height:15px;left:3px;top:3px;background:#6b9278;transition:.2s}.switch input:checked+.track{border-color:var(--green);background:#0b3020}.switch input:checked+.track:before{transform:translateX(21px);background:var(--green)}.field{margin:0 0 18px}label,.field-title{display:block;color:var(--mint);font-size:11px;letter-spacing:.1em;margin-bottom:8px}textarea{display:block;width:100%;min-height:104px;resize:vertical;background:#030906;color:#e8fff0;border:1px solid #1b4933;padding:12px;font:13px/1.6 ui-monospace,monospace;outline:none;user-select:text}textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px #00ff9d16}textarea[readonly]{background:#020704;color:#fff}.pickers{display:grid;gap:14px}.picker-grid{display:flex;flex-wrap:wrap;gap:6px}.pick{width:37px;height:37px;padding:0;border:1px solid #1b4933;background:#07100b;color:#eafff0;font:20px Arial,sans-serif;cursor:pointer;display:grid;place-items:center}.pick:hover:not(:disabled){border-color:var(--green);background:#103321}.pick.selected{border-color:var(--green);background:#123b27;box-shadow:0 0 12px #00ff9d2b}.pick:disabled{opacity:.35;cursor:not-allowed}.alpha .pick{font:14px ui-monospace,monospace;text-transform:lowercase}.error{color:#ff8585;text-align:center;font-size:11px;min-height:18px;margin-top:10px}.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#588269;font-size:10px;margin-top:7px}.foot{border-top:1px solid #123522;margin-top:17px;padding-top:12px;color:#53745f;font-size:10px;line-height:1.7}.foot a{color:var(--mint)}
 @media(max-width:500px){.head{align-items:flex-start;flex-direction:column}.pick{width:35px;height:35px}}
 </style>
+<style>
+/* NULLSEC MODERN APP SKIN 2027 — visual-only */
+:root{color-scheme:dark;--bg:#0b1018;--panel:#151d29;--line:#ffffff20;--accent:#8ab4ff;--text:#e8eef8;--muted:#9aa8bd}
+html,body{background:#0b1018!important;color:var(--text)!important;font-family:Inter,ui-sans-serif,system-ui,sans-serif!important}
+body{background:radial-gradient(ellipse at 50% -20%,#263a5b 0%,transparent 58%),#0b1018!important}
+.head{border-color:var(--line)!important}
+.brand{font-family:Inter,ui-sans-serif,system-ui,sans-serif!important;letter-spacing:-.03em;color:#edf2fb!important}
+.brand span{color:var(--accent)!important}
+.status,.intro,.meta,.foot{color:#9aa8bd!important}
+h1{color:#edf2fb!important;text-shadow:none!important;letter-spacing:-.03em;font-weight:750}
+.panel{background:rgba(21,29,41,.92)!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:0 20px 55px #0005!important;backdrop-filter:blur(20px)}
+.mode,.field-title,label{color:#c9d9f2!important}
+textarea{background:#0f1621!important;border:1px solid #ffffff20!important;border-radius:12px!important;color:#edf2fb!important;font-family:Inter,ui-sans-serif,system-ui,sans-serif!important}
+textarea:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px #8ab4ff18!important}
+.pick{border:1px solid #ffffff20!important;border-radius:10px!important;background:#202c3e!important}
+.pick:hover:not(:disabled),.pick.selected{border-color:var(--accent)!important;background:#2a3b55!important;box-shadow:0 6px 18px #0003!important}
+.track{border-radius:99px!important;background:#202c3e!important;border-color:#ffffff24!important}
+.track:before{border-radius:50%!important}
+.switch input:checked+.track{background:#334a6b!important;border-color:var(--accent)!important}
+.switch input:checked+.track:before{background:var(--accent)!important}
+.foot{border-color:var(--line)!important}
+.foot a{color:#b9d2ff!important}
+.error{color:#ff9b9b!important}
+
+</style>
 </head>
 <body><main>
 <header class="head"><div class="brand">NULLSEC<span>.</span>TOOLS</div><div class="status">LOCAL MODULE // UNICODE STEGANOGRAPHY</div></header>

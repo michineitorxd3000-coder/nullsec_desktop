@@ -38,13 +38,14 @@ var SafeStorage = (function() {
 })();
 
 var APPS = {
-    'ciniai': {title: 'Ciri AI', path: 'script/Apps/Cini/index.html', icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkLXhvns5Rrdf-XBNlWcPIRh0hlJfWnEtBWg&s', pinned: false},
-    'emoji-encoder': {title: 'Emoji Encoder', path: 'script/Apps/EmojiEncoder/index.html', icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f36b.png', pinned: false},
+    'ciniai': {title: 'Ciri AI', path: 'script/Apps/Cini/index.html?v=20270101-apps-02', icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkLXhvns5Rrdf-XBNlWcPIRh0hlJfWnEtBWg&s', pinned: false},
+    'emoji-encoder': {title: 'Emoji Encoder', path: 'script/Apps/EmojiEncoder/index.html?v=20270101-apps-02', icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f36b.png', pinned: false},
 
-    'term': {title: 'Spotify', path: 'script/Apps/Spotify/index.html', icon: 'https://cdn.pixabay.com/photo/2016/10/22/00/15/spotify-1759471_1280.jpg', pinned: true},
-    'files': {title: 'PS5 Emu', path: 'script/Apps/Ps5/index.html?v=20261210-mobile-19', icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-OeL_be7RFaoHi3PswkuAR5XcMgBNRDynsg&s', pinned: true},
+    'term': {title: 'Spotify', path: 'script/Apps/Spotify/index.html?v=20270101-apps-02', icon: 'https://cdn.pixabay.com/photo/2016/10/22/00/15/spotify-1759471_1280.jpg', pinned: true},
+    'files': {title: 'PS5 Emu', path: 'script/Apps/Ps5/index.html?v=20270101-apps-02', icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-OeL_be7RFaoHi3PswkuAR5XcMgBNRDynsg&s', pinned: true},
 
     'settings': {title: 'CONFIG', internal: true, icon: 'https://cdn.iconscout.com/icon/free/png-256/free-apple-settings-icon-svg-download-png-493162.png', pinned: true},
+    'soundboard': {title: 'Soundboard', path: 'soundboard-embed.html?v=20270101-soundboard-fix-01', icon: '', pinned: false},
 
 
 
@@ -252,7 +253,7 @@ function renderHomeApps(filter) {
         var tile=document.createElement('button');
         tile.type='button';tile.className='home-app-tile';tile.dataset.id=id;
         if(id==='soundboard'){
-            tile.innerHTML='<span class="home-app-icon soundboard-icon"><i class="fas fa-wave-square" aria-hidden="true"></i></span><span class="home-app-name">Soundboard</span><span class="home-app-state">COMING NEXT</span>';
+            tile.innerHTML='<span class="home-app-icon soundboard-icon"><i class="fas fa-wave-square" aria-hidden="true"></i></span><span class="home-app-name">Soundboard</span><span class="home-app-state">READY</span>';
         }else{
             tile.innerHTML='<span class="home-app-icon"><img src="'+app.icon+'" alt=""></span><span class="home-app-name"></span>';
             tile.querySelector('.home-app-name').textContent=app.title;
@@ -1972,7 +1973,7 @@ function initSoundboardOverlay() {
             '<button class="sfx-control sfx-close" type="button" id="sfx-close" aria-label="Close soundboard" title="Close">×</button>',
           '</div>',
         '</header>',
-        '<iframe class="sfx-embed" id="sfx-embed" title="GenMath soundboard" src="soundboard-embed.html?v=20261210-perf-33" allow="autoplay" loading="lazy"></iframe>'
+        '<iframe class="sfx-embed" id="sfx-embed" title="GenMath soundboard" src="soundboard-embed.html?v=20270101-apps-02" allow="autoplay" loading="lazy"></iframe>'
     ].join('');
 
     document.body.appendChild(launcher);

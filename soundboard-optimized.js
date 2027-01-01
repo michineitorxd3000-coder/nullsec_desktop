@@ -9010,7 +9010,7 @@ const toggleButton = document.getElementById('toggleButton');
 const stopButton = document.getElementById('stopButton');
 const searchInput = document.getElementById('searchInput');
 const favoriteButton = document.getElementById('toggleFavorites')
-const soundBoard = document.getElementById('soundboard');
+const soundBoard = document.getElementById('soundboard');\nconst soundboardStatus = document.getElementById('soundboard-status');\nfunction setSoundboardStatus(message){ if(soundboardStatus) soundboardStatus.textContent=message; }
 const SOUND_BASE = 'https://cdn.jsdelivr.net/gh/genizymath/soundboard@main/';
 const PAGE_SIZE = 72;
 let filteredSounds = sounds;
@@ -9075,7 +9075,7 @@ function appendNextSounds() {
             try { audio.currentTime = 0; } catch(e) {}
             currentAudios.push(audio);
             audio.addEventListener('ended', () => { currentAudios = currentAudios.filter(a => a !== audio); }, {once:true});
-            audio.play().catch(() => {});
+            audio.play().then(() => setSoundboardStatus('Playing: ' + sound.name)).catch(error => setSoundboardStatus('Playback failed: ' + (error && error.message ? error.message : 'audio unavailable')));
             image.classList.add('pressed');
             setTimeout(() => image.classList.remove('pressed'), 150);
         });
@@ -9089,7 +9089,7 @@ function appendNextSounds() {
     });
     soundBoard.appendChild(fragment);
     renderedCount += batch.length;
-    loadMoreButton.hidden = renderedCount >= filteredSounds.length;
+    loadMoreButton.hidden = renderedCount >= filteredSounds.length;\n    setSoundboardStatus(filteredSounds.length ? `Loaded ${renderedCount} of ${filteredSounds.length} sounds` : 'No sounds match this search.');
 }
 function renderSounds(filter = '') {
     const favoriteMode = filter.startsWith('filter:favorite ');
