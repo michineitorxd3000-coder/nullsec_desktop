@@ -2,7 +2,7 @@ name: Deploy Nullsec to GitHub Pages
 
 on:
   push:
-    branches: [release-v2.1.0-clean]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout clean release
+      - name: Checkout main branch
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
