@@ -37,7 +37,21 @@
     @media(max-width:520px){body{padding:8px!important}#controls{gap:6px;padding:8px!important}#controls button{font-size:10px!important;padding:6px 8px!important}#soundboard{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}}
   </style>
   <script src="soundboard-optimized.js?v=20270101-main-refresh-01"></script>
-\n</head>
+\n<style>\n/* NULLSEC MODERN APP SKIN 2027 — visual-only */
+:root{color-scheme:dark;--ns-green:#8ab4ff;--ns-fg:#e8eef8;--ns-dim:#9aa8bd;--ns-line:rgba(255,255,255,.16)}
+html,body{background:#0b1018!important;color:var(--ns-fg)!important;font-family:Inter,ui-sans-serif,system-ui,sans-serif!important}
+#controls{background:rgba(21,29,41,.96)!important;border:1px solid var(--ns-line)!important;border-radius:16px!important;box-shadow:0 12px 32px #0004!important}
+#controls button,.control-button,.tts-btn{background:#202c3e!important;border:1px solid var(--ns-line)!important;border-radius:9px!important;color:#dce8fb!important;font:650 12px Inter,ui-sans-serif,system-ui,sans-serif!important;letter-spacing:.1px!important}
+#controls button:hover,.control-button:hover,.tts-btn:hover{background:#2a3b55!important;border-color:#8ab4ff!important;box-shadow:none!important}
+#searchInput{background:#101824!important;color:#edf2fb!important;border:1px solid var(--ns-line)!important;border-radius:10px!important;font:13px Inter,ui-sans-serif,system-ui,sans-serif!important}
+#soundboard button,#soundboard [role="button"],#soundboard [class*="sound"],#soundboard [class*="Sound"]{background:linear-gradient(145deg,#202c3e,#151d29)!important;color:#e8eef8!important;border:1px solid #ffffff18!important;border-radius:12px!important;box-shadow:0 8px 20px #0003!important}
+#soundboard button:hover,#soundboard [role="button"]:hover,#soundboard [class*="sound"]:hover,#soundboard [class*="Sound"]:hover{background:#2a3b55!important;border-color:#8ab4ff!important;box-shadow:0 10px 24px #0004!important}
+.load-more-sounds,.tts-panel{background:#151d29!important;color:#e8eef8!important;border:1px solid var(--ns-line)!important;border-radius:14px!important}
+.tts-panel-header{background:#1b2635!important;border-color:var(--ns-line)!important;color:#dce8fb!important}
+.tts-title,.tts-label,.tts-speaking-label,.tts-status{color:#b9d2ff!important}
+.tts-textarea,.tts-select{background:#0f1621!important;color:#edf2fb!important;border:1px solid var(--ns-line)!important;border-radius:10px!important}
+
+</style>\n</head>
 <body>
   <div id="controls">
     <button id="toggleFavorites" class="control-button favorites-toggle">⭐ Favorites: OFF</button>
