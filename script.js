@@ -148,9 +148,9 @@ function drawMatrix() {
     matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
     matrixCtx.font = matrixFontSize + "px 'JetBrains Mono', monospace";
     matrixCtx.textBaseline = "top";
-    matrixCtx.shadowColor = "#00ff9d";
+    matrixCtx.shadowColor = "#8ab4ff";
     matrixCtx.shadowBlur = 8;
-    matrixCtx.fillStyle = "#c8ffe0";
+    matrixCtx.fillStyle = "#edf2fb";
     for(var i = 0; i < matrixDrops.length; i++) {
         var char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
         var x = i * matrixFontSize + matrixDeflectX[i];
@@ -176,7 +176,7 @@ function drawMatrix() {
         matrixDrops[i] += matrixSpeedBoost[i]>0 ? 0.82 : 0.6;
     }
     matrixCtx.shadowBlur = 0;
-    matrixCtx.fillStyle = "#00ff9d";
+    matrixCtx.fillStyle = "#8ab4ff";
     for(var j=0;j<matrixFrameChars.length;j++) {
         matrixCtx.fillText(matrixFrameChars[j],matrixFrameX[j],matrixFrameY[j]-matrixFontSize);
     }
@@ -562,24 +562,24 @@ function openWindow(id) {
                     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
                     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
                     <style>
-                        body { background: #050807; color: #7dffb0; font-family: 'JetBrains Mono', ui-monospace, monospace; padding: 25px; margin: 0; outline: none; text-shadow: 0 0 2px rgba(125,255,176,0.25); }
+                        body { background: #090b10; color: #edf2fb; font-family: 'JetBrains Mono', ui-monospace, monospace; padding: 25px; margin: 0; outline: none; text-shadow: 0 0 2px rgba(138,180,255,0.25); }
                         * { outline: none; -webkit-tap-highlight-color: transparent; }
                         body::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.18) 3px, rgba(0,0,0,0) 4px); }
-                        h2 { border-bottom: 2px solid #0f2a20; padding-bottom: 10px; font-weight: 700; letter-spacing: 2px; color: #00ff9d; text-shadow: 0 0 10px rgba(0,255,157,0.5); }
-                        h2::before { content: "> "; color: #3a7a5c; }
-                        .setting-card { background: #0a1210; border: 1px solid #0f2a20; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; position: relative; }
-                        .setting-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #00ff9d; box-shadow: 0 0 10px #00ff9d; }
+                        h2 { border-bottom: 2px solid #293447; padding-bottom: 10px; font-weight: 700; letter-spacing: 2px; color: #8ab4ff; text-shadow: 0 0 10px rgba(138,180,255,0.5); }
+                        h2::before { content: "> "; color: #8995a8; }
+                        .setting-card { background: #111722; border: 1px solid #293447; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; position: relative; }
+                        .setting-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #8ab4ff; box-shadow: 0 0 10px #8ab4ff; }
                         .setting-text { display: flex; flex-direction: column; }
-                        .setting-text b { color: #00ff9d; font-size: 15px; }
-                        .setting-text small { color: #3a7a5c; font-size: 13px; }
+                        .setting-text b { color: #8ab4ff; font-size: 15px; }
+                        .setting-text small { color: #8995a8; font-size: 13px; }
                         .switch { position: relative; display: inline-block; width: 40px; height: 20px; }
                         .switch input { opacity: 0; width: 0; height: 0; }
-                        .slider { position: absolute; cursor: pointer; inset: 0; background-color: #0f2a20; transition: .3s; border: 1px solid #1a4a38; }
-                        .slider:before { position: absolute; content: ""; height: 12px; width: 12px; left: 3px; bottom: 3px; background-color: #3a7a5c; transition: .3s; }
-                        input:checked + .slider { background-color: rgba(0,255,157,0.15); border-color: #00ff9d; }
-                        input:checked + .slider:before { transform: translateX(18px); background-color: #00ff9d; box-shadow: 0 0 8px #00ff9d; }
-                        input[type="text"], select { background: #0b1411; color: #00ff9d; border: 1px solid #1a4a38; padding: 6px 10px; font-family: inherit; }
-                        input:focus, select:focus { border-color: #00ff9d; box-shadow: 0 0 10px rgba(0,255,157,0.35); }
+                        .slider { position: absolute; cursor: pointer; inset: 0; background-color: #293447; transition: .3s; border: 1px solid #526b91; }
+                        .slider:before { position: absolute; content: ""; height: 12px; width: 12px; left: 3px; bottom: 3px; background-color: #8995a8; transition: .3s; }
+                        input:checked + .slider { background-color: rgba(138,180,255,0.15); border-color: #8ab4ff; }
+                        input:checked + .slider:before { transform: translateX(18px); background-color: #8ab4ff; box-shadow: 0 0 8px #8ab4ff; }
+                        input[type="text"], select { background: #151b27; color: #8ab4ff; border: 1px solid #526b91; padding: 6px 10px; font-family: inherit; }
+                        input:focus, select:focus { border-color: #8ab4ff; box-shadow: 0 0 10px rgba(138,180,255,0.35); }
                         .lang-card { flex-direction: column; align-items: stretch; gap: 12px; }
                         .lang-card .setting-text { margin-bottom: 4px; }
                         .lang-card select { width: 100%; font-size: 13px; letter-spacing: 1px; padding: 10px 12px; }
@@ -618,19 +618,19 @@ function openWindow(id) {
                     <div class="setting-card" style="display:block">
                         <div class="setting-text"><b>Spoofing Tab</b><small>Changes this NULLSEC browser tab's displayed name and icon. The website address stays the same.</small></div>
                         <div id="tab-spoof-list" style="display:grid;gap:7px;margin:10px 0"></div>
-                        <button type="button" onclick="openTabSpoofForm()" style="padding:9px 13px;background:#10271d;color:#7dffb0;border:1px solid #1a4a38;cursor:pointer">+ Add section</button>
+                        <button type="button" onclick="openTabSpoofForm()" style="padding:9px 13px;background:#10271d;color:#edf2fb;border:1px solid #526b91;cursor:pointer">+ Add section</button>
                     </div>
                     <div id="tab-spoof-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:#000b;align-items:center;justify-content:center;padding:16px">
-                        <div style="width:min(420px,100%);background:#08110d;border:1px solid #00ff9d;padding:18px;box-shadow:0 0 24px #00ff9d33">
-                            <h3 style="color:#7dffb0;margin-bottom:14px">NEW TAB PROFILE</h3>
+                        <div style="width:min(420px,100%);background:#111722;border:1px solid #8ab4ff;padding:18px;box-shadow:0 0 24px #8ab4ff33">
+                            <h3 style="color:#edf2fb;margin-bottom:14px">NEW TAB PROFILE</h3>
                             <label style="display:block;color:#9ab7a6;font-size:12px;margin:9px 0 5px">Name of the tab</label>
-                            <input id="tab-spoof-name" type="text" maxlength="48" placeholder="Example: My Workspace" style="width:100%;padding:10px;background:#0b1411;color:#7dffb0;border:1px solid #1a4a38">
+                            <input id="tab-spoof-name" type="text" maxlength="48" placeholder="Example: My Workspace" style="width:100%;padding:10px;background:#151b27;color:#edf2fb;border:1px solid #526b91">
                             <label style="display:block;color:#9ab7a6;font-size:12px;margin:12px 0 5px">Link tab</label>
-                            <input id="tab-spoof-url" type="url" placeholder="https://chatgpt.com" style="width:100%;padding:10px;background:#0b1411;color:#7dffb0;border:1px solid #1a4a38">
+                            <input id="tab-spoof-url" type="url" placeholder="https://chatgpt.com" style="width:100%;padding:10px;background:#151b27;color:#edf2fb;border:1px solid #526b91">
                             <small style="display:block;color:#7a9285;margin:9px 0">The link is used to find that site's favicon. It will not navigate away from NULLSEC or change the address bar.</small>
                             <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:15px">
                                 <button type="button" onclick="closeTabSpoofForm()" style="padding:9px 13px;background:#17221c;color:#b5c9bd;border:1px solid #314438">Cancel</button>
-                                <button type="button" onclick="saveTabSpoofProfile()" style="padding:9px 13px;background:#0c3927;color:#7dffb0;border:1px solid #00ff9d">Save profile</button>
+                                <button type="button" onclick="saveTabSpoofProfile()" style="padding:9px 13px;background:#293447;color:#edf2fb;border:1px solid #8ab4ff">Save profile</button>
                             </div>
                         </div>
                     </div>
@@ -1259,7 +1259,7 @@ function drawFV(ts) {
     if(visualizerCanvas.height!==14) visualizerCanvas.height=14;
     var bL=32,bW=(width/bL)*2,xP=0;
     visualizerCtx.clearRect(0,0,width,14);
-    visualizerCtx.fillStyle="#00ff9d";
+    visualizerCtx.fillStyle="#8ab4ff";
     for(var i=0;i<bL;i++){
         var bH=Math.random()*14;
         visualizerCtx.beginPath();
@@ -1950,9 +1950,9 @@ function deleteTabSpoofProfile(id){tabSpoofProfiles=tabSpoofProfiles.filter(func
 function renderTabSpoofProfiles(container){
     if(!container)return;container.innerHTML='';
     if(!tabSpoofProfiles.length){var empty=document.createElement('small');empty.textContent='No saved tab profiles yet.';empty.style.color='#789487';container.appendChild(empty);return;}
-    tabSpoofProfiles.forEach(function(p){var row=document.createElement('div');row.style.cssText='display:flex;gap:6px;align-items:center;border:1px solid #1a4a38;padding:7px;background:#08110d';
+    tabSpoofProfiles.forEach(function(p){var row=document.createElement('div');row.style.cssText='display:flex;gap:6px;align-items:center;border:1px solid #526b91;padding:7px;background:#111722';
         var label=document.createElement('span');label.textContent=p.name;label.style.cssText='flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#b5e8ca;font-size:12px';
-        var use=document.createElement('button');use.type='button';use.textContent='Apply';use.style.cssText='padding:6px 9px;background:#0c3927;color:#7dffb0;border:1px solid #00ff9d';use.onclick=function(){applyTabSpoofProfile(p.id);};
+        var use=document.createElement('button');use.type='button';use.textContent='Apply';use.style.cssText='padding:6px 9px;background:#293447;color:#edf2fb;border:1px solid #8ab4ff';use.onclick=function(){applyTabSpoofProfile(p.id);};
         var del=document.createElement('button');del.type='button';del.textContent='×';del.title='Delete profile';del.style.cssText='padding:6px 10px;background:#241014;color:#ff9aaa;border:1px solid #70303b';del.onclick=function(){deleteTabSpoofProfile(p.id);renderTabSpoofProfiles(container);};
         row.append(label,use,del);container.appendChild(row);
     });
@@ -2062,132 +2062,3 @@ function initSoundboardOverlay() {
         if(e.key==='Escape'){minimizePanel();}
     });
 }
-
-/* NULLSEC DOT-MATRIX FLOATING LOGO */
-(function(){
-  function initNullsecDotLogo(){
-    var host=document.querySelector('.home-brand-name');
-    if(!host||host.dataset.dotLogoReady==='1')return;
-    host.dataset.dotLogoReady='1';
-    /* One-dot-thick strokes: no doubled parallel columns. */
-    var patterns={
-      N:['10001','11001','10101','10011','10001','10001','10001'],
-      U:['10001','10001','10001','10001','10001','10001','01110'],
-      L:['10000','10000','10000','10000','10000','10000','11111'],
-      S:['01111','10000','10000','01110','00001','00001','11110'],
-      E:['11111','10000','10000','11110','10000','10000','11111'],
-      C:['01111','10000','10000','10000','10000','10000','01111']
-    };
-    var word='NULLSEC',pitch=11,rows=7,letterGap=2;
-    var baseWidth=(word.length*5+(word.length-1)*letterGap)*pitch;
-    var baseHeight=rows*pitch;
-    var canvas=document.createElement('canvas');
-    canvas.className='nullsec-dot-logo';
-    canvas.setAttribute('role','img');
-    canvas.setAttribute('aria-label','NULLSEC');
-    canvas.setAttribute('aria-hidden','false');
-    /* Preserve the original title element's dimensions and layout. */
-    host.style.color='transparent';
-    host.style.textShadow='none';
-    document.body.appendChild(canvas);
-    var ctx=canvas.getContext('2d');
-    if(!ctx)return;
-    var dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));
-    var dots=[],scale=1,originX=0,originY=0,logoRafId=null,lastBounds=null;
-    var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var li=0;
-    word.split('').forEach(function(letter){
-      var p=patterns[letter];
-      for(var y=0;y<rows;y++)for(var x=0;x<5;x++)if(p[y][x]==='1'){
-        dots.push({gx:(li*(5+letterGap)+x)*pitch+pitch/2,gy:y*pitch+pitch/2,x:0,y:0,vx:0,vy:0,seed:Math.random()*6.28});
-      }
-      li++;
-    });
-    function layout(){
-      var w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
-      dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));
-      canvas.width=Math.round(w*dpr);
-      canvas.height=Math.round(h*dpr);
-      lastBounds=null;
-      canvas.style.width=w+'px';
-      canvas.style.height=h+'px';
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-      var r=host.getBoundingClientRect();
-      /* Fit the dot word to the title's original layout box, with a little breathing room. */
-      scale=Math.min(1,(Math.max(120,r.width-12))/baseWidth,(Math.max(60,r.height-4))/baseHeight);
-      var visualWidth=baseWidth*scale,visualHeight=baseHeight*scale;
-      originX=r.left+(r.width-visualWidth)/2;
-      originY=r.top+(r.height-visualHeight)/2;
-      dots.forEach(function(d){
-        var ax=originX+d.gx*scale,ay=originY+d.gy*scale;
-        if(!d.initialized){d.x=ax;d.y=ay;d.initialized=true;}
-        d.ax=ax;d.ay=ay;
-      });
-    }
-    function pointerMove(e){
-      if(e.pointerType==='touch')return;
-      var px=e.clientX,py=e.clientY,now=performance.now();
-      var dt=pointerMove.lastTime?Math.max(8,now-pointerMove.lastTime):16;
-      var dx=pointerMove.lastTime?(px-pointerMove.lastX)*(16/dt):0;
-      var dy=pointerMove.lastTime?(py-pointerMove.lastY)*(16/dt):0;
-      var speed=Math.min(32,Math.hypot(dx,dy));
-      pointerMove.lastX=px;pointerMove.lastY=py;pointerMove.lastTime=now;
-      if(speed<0.08)return;
-      var radius=76;
-      dots.forEach(function(d){
-        var ox=d.x-px,oy=d.y-py,dist=Math.hypot(ox,oy);
-        if(dist<radius){
-          var nx=dist?ox/dist:(dx===0?1:Math.sign(dx));
-          var ny=dist?oy/dist:(dy===0?-1:Math.sign(dy));
-          var falloff=1-dist/radius;
-          var kick=(1.25+speed*0.72)*falloff;
-          d.vx+=nx*kick+dx*0.24*falloff;
-          d.vy+=ny*kick+dy*0.24*falloff;
-        }
-      });
-    }
-    window.addEventListener('resize',layout,{passive:true});
-    window.addEventListener('scroll',layout,{passive:true});
-    document.addEventListener('pointermove',pointerMove,{passive:true});
-    layout();
-    function scheduleDraw(){if(logoRafId===null&&!document.hidden)logoRafId=requestAnimationFrame(draw);}
-    function draw(){
-      logoRafId=null;
-      if(document.hidden)return;
-      var t=performance.now()*0.001,minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
-      dots.forEach(function(d){
-        d.vx+=(d.ax-d.x)*0.075;
-        d.vy+=(d.ay-d.y)*0.075;
-        d.vx*=0.84;d.vy*=0.84;
-        d.x+=d.vx;d.y+=d.vy;
-        var bob=reduced?0:Math.sin(t*1.15+d.seed)*0.28;
-        var py=d.y+bob;
-        if(d.x<minX)minX=d.x;if(d.x>maxX)maxX=d.x;
-        if(py<minY)minY=py;if(py>maxY)maxY=py;
-      });
-      if(lastBounds)ctx.clearRect(lastBounds.x,lastBounds.y,lastBounds.w,lastBounds.h);
-      if(dots.length){
-        var pad=18;
-        lastBounds={x:Math.max(0,minX-pad),y:Math.max(0,minY-pad),w:Math.min(document.documentElement.clientWidth,maxX+pad)-Math.max(0,minX-pad),h:Math.min(document.documentElement.clientHeight,maxY+pad)-Math.max(0,minY-pad)};
-      }
-      ctx.fillStyle='#b7ffd4';
-      ctx.shadowColor='#00ff88';
-      ctx.shadowBlur=6*scale;
-      dots.forEach(function(d){
-        var bob=reduced?0:Math.sin(t*1.15+d.seed)*0.28;
-        ctx.beginPath();
-        ctx.arc(d.x,d.y+bob,5.3,0,Math.PI*2);
-        ctx.fill();
-      });
-      ctx.shadowBlur=0;
-      scheduleDraw();
-    }
-    document.addEventListener('visibilitychange',function(){
-      if(document.hidden){if(logoRafId!==null){cancelAnimationFrame(logoRafId);logoRafId=null;}}
-      else scheduleDraw();
-    });
-    draw();
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initNullsecDotLogo,{once:true});
-  else initNullsecDotLogo();
-})();
