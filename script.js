@@ -240,7 +240,47 @@ document.addEventListener("DOMContentLoaded", function() {
 function renderUI() {
     var dock = document.getElementById('dock-container');
     if(!dock) return;
-    dock.innerHTML = '<div class="dock-item home-terminal-launch" onclick="openTerminal()" title="Terminal" aria-label="Open Terminal">&gt;_</div>';
+    var mobile = window.matchMedia && window.matchMedia('(max-width:760px), (pointer:coarse)').matches;
+    if(mobile) {
+        dock.innerHTML =
+            '<button type="button" class="mobile-nav-item is-active" data-view="home" aria-current="page" onclick="mobileNavigate(\'home\')"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></button>' +
+            '<button type="button" class="mobile-nav-item" data-view="apps" onclick="mobileNavigate(\'apps\')"><i class="fas fa-grid-2" aria-hidden="true"></i><span>Apps</span></button>' +
+            '<button type="button" class="mobile-nav-item" data-view="terminal" onclick="mobileNavigate(\'terminal\')"><i class="fas fa-terminal" aria-hidden="true"></i><span>Terminal</span></button>' +
+            '<button type="button" class="mobile-nav-item" data-view="ciri" onclick="mobileNavigate(\'ciri\')"><i class="fas fa-sparkles" aria-hidden="true"></i><span>Ciri</span></button>' +
+            '<button type="button" class="mobile-nav-item" data-view="settings" onclick="mobileNavigate(\'settings\')"><i class="fas fa-sliders" aria-hidden="true"></i><span>Settings</span></button>';
+    } else {
+        dock.innerHTML = '<div class="dock-item home-terminal-launch" onclick="openTerminal()" title="Terminal" aria-label="Open Terminal">&gt;_</div>';
+    }
+}
+function mobileNavigate(destination) {
+    var dock = document.getElementById('dock-container');
+    if(destination === 'home' || destination === 'apps') {
+        if(document.body.classList.contains('ciri-active') && window.closeCiri) window.closeCiri();
+        document.querySelectorAll('.window.active:not(.minimized)').forEach(function(w) {
+            w.classList.add('minimized');
+            w.classList.remove('active');
+        });
+        activeWindowId = null;
+        if(dock) dock.classList.remove('dock-hidden');
+        var home = document.getElementById('home-launcher');
+        if(home) home.scrollTo({top:0,behavior:'smooth'});
+        if(destination === 'apps') {
+            var search = document.getElementById('home-app-search');
+            if(search) search.focus({preventScroll:true});
+        }
+    } else if(destination === 'terminal') {
+        openTerminal();
+    } else if(destination === 'ciri') {
+        if(window.openCiri) window.openCiri();
+    } else if(destination === 'settings') {
+        toggleApp('settings');
+    }
+    if(dock) dock.querySelectorAll('.mobile-nav-item').forEach(function(item) {
+        var active = item.getAttribute('data-view') === destination;
+        item.classList.toggle('is-active', active);
+        if(active) item.setAttribute('aria-current','page');
+        else item.removeAttribute('aria-current');
+    });
 }
 function renderHomeApps(filter) {
     var grid=document.getElementById('home-app-grid');
@@ -673,8 +713,15 @@ function minimizeWindow(id) {
 }
 
 function startImmersiveMode(win) {
-    document.getElementById('dock-container').classList.add('dock-hidden');
-    win.classList.remove('header-visible');
+    var mobile = window.matchMedia && window.matchMedia('(max-width:760px), (pointer:coarse)').matches;
+    var dock = document.getElementById('dock-container');
+    if(mobile) {
+        if(dock) dock.classList.remove('dock-hidden');
+        win.classList.add('header-visible');
+    } else {
+        if(dock) dock.classList.add('dock-hidden');
+        win.classList.remove('header-visible');
+    }
 }
 
 function endImmersiveMode() {
