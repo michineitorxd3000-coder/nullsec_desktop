@@ -45,6 +45,7 @@ var APPS = {
     'files': {title: 'PS5 Emu', path: 'script/Apps/Ps5/index.html?v=20270101-apps-02', icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-OeL_be7RFaoHi3PswkuAR5XcMgBNRDynsg&s', pinned: true},
 
     'settings': {title: 'CONFIG', internal: true, icon: 'https://cdn.iconscout.com/icon/free/png-256/free-apple-settings-icon-svg-download-png-493162.png', pinned: true},
+    'soundboard': {title: 'Soundboard', path: 'soundboard-embed.html?v=20270101-soundboard-fix-01', icon: '', pinned: false},
 
 
 
@@ -252,7 +253,7 @@ function renderHomeApps(filter) {
         var tile=document.createElement('button');
         tile.type='button';tile.className='home-app-tile';tile.dataset.id=id;
         if(id==='soundboard'){
-            tile.innerHTML='<span class="home-app-icon soundboard-icon"><i class="fas fa-wave-square" aria-hidden="true"></i></span><span class="home-app-name">Soundboard</span><span class="home-app-state">COMING NEXT</span>';
+            tile.innerHTML='<span class="home-app-icon soundboard-icon"><i class="fas fa-wave-square" aria-hidden="true"></i></span><span class="home-app-name">Soundboard</span><span class="home-app-state">READY</span>';
         }else{
             tile.innerHTML='<span class="home-app-icon"><img src="'+app.icon+'" alt=""></span><span class="home-app-name"></span>';
             tile.querySelector('.home-app-name').textContent=app.title;
