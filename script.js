@@ -42,7 +42,7 @@ var APPS = {
     'emoji-encoder': {title: 'Emoji Encoder', path: 'script/Apps/EmojiEncoder/index.html?v=20270101-apps-02', icon: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f36b.png', pinned: false},
 
     'term': {title: 'Spotify', path: 'script/Apps/Spotify/index.html?v=20270101-apps-02', icon: 'https://cdn.pixabay.com/photo/2016/10/22/00/15/spotify-1759471_1280.jpg', pinned: true},
-    'files': {title: 'PS5 Emu', path: 'script/Apps/Ps5/index.html?v=20270101-apps-02', icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-OeL_be7RFaoHi3PswkuAR5XcMgBNRDynsg&s', pinned: true},
+    'files': {title: 'PS5 Emu', path: 'script/Apps/Ps5/index.html?v=20270101-headfix-03', icon: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-OeL_be7RFaoHi3PswkuAR5XcMgBNRDynsg&s', pinned: true},
 
     'settings': {title: 'CONFIG', internal: true, icon: 'https://cdn.iconscout.com/icon/free/png-256/free-apple-settings-icon-svg-download-png-493162.png', pinned: true},
     'soundboard': {title: 'Soundboard', path: 'soundboard-embed.html?v=20270101-soundboard-fix-01', icon: '', pinned: false},
