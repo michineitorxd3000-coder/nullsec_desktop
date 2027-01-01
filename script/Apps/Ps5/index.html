@@ -2079,7 +2079,56 @@ function normalizeGameHTML(input) {
     }
     if (!/<html\b/i.test(source) && !/<(?:!doctype|head|body)\b/i.test(source)) {
         if (/(?:document\.|window\.|function\s+|=>|const\s+|let\s+|var\s+|class\s+)/.test(source) && !/<[a-z][^>]*>/i.test(source)) {
-            source = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta charset="utf-8"><title>Game</title></head><body style="margin:0;background:#000"><script>' + source.replace(/<\/script/gi, '<\/script') + '<\/script></body></html>';
+            source = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta charset="utf-8"><title>Game</title></head><body style="margin:0;background:#000"><script>' + source.replace(/<\/script/gi, '<\/script') + '<\/script>
+<style id="null-play-left-rail-refresh">
+/* NULL-PLAY: clean Apple-inspired navigation and tactile controls */
+:root{--term-bg:#101114;--term-bg-panel:#1b1c20;--term-line:#ffffff12;--term-line-hot:#ffffff24;--term-fg:#f5f5f7;--term-fg-dim:#a1a1aa;--term-accent:#d9e2f2;--ps-blue:#d9e2f2;--ps-glow:rgba(255,255,255,.12)}
+#app{background:#101114!important}
+#app::before{background:linear-gradient(180deg,#101114 0%,#141519 100%)!important}
+.top-bar{position:absolute!important;inset:0 auto 0 0!important;width:184px!important;height:100%!important;min-height:0!important;padding:24px 14px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:28px!important;background:#191a1e!important;border:0!important;border-right:1px solid #ffffff12!important}
+.tabs{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;margin:0!important;width:100%!important}
+.tab{display:flex!important;align-items:center!important;min-height:44px!important;padding:0 14px!important;border:1px solid transparent!important;border-radius:11px!important;color:#a1a1aa!important;font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,color .2s,box-shadow .2s!important}
+.tab::before,.tab::after{display:none!important;content:none!important}
+.tab.active{background:#303238!important;color:#fff!important;border-color:#ffffff0d!important;box-shadow:0 5px 14px #0003!important}
+body.mouse-mode .tab:hover,.tab.focused{background:#292b31!important;color:#fff!important;transform:translateX(5px) scale(1.025)!important;box-shadow:0 7px 18px #0004!important}
+.tab:active{transform:translateX(3px) scale(.97)!important}
+.sys-icons{position:absolute!important;top:22px!important;right:22px!important;gap:16px!important;color:#b8bac2!important}
+.sys-icons span{color:#f5f5f7!important}
+#content-area{margin-left:184px!important;width:calc(100% - 184px)!important;min-width:0!important}
+.game-info{padding-left:48px!important;padding-right:48px!important}
+.carousel-container{padding-left:48px!important}
+.section-title{margin-left:48px!important}
+.marquee-track{padding-left:48px!important}
+.store-top-layout{margin-left:48px!important;margin-right:48px!important}
+.store-section-title{margin-left:48px!important}
+.main-grid{padding-left:48px!important;padding-right:48px!important}
+.play-btn,.grid-item-btn,.settings-icon,.nav-btn,.control-btn,.end-btn{border:0!important;border-radius:11px!important;background:#e8eaf0!important;color:#17181c!important;box-shadow:0 5px 0 #aeb2bc,0 9px 18px #0003!important;text-shadow:none!important;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background .18s!important}
+body.mouse-mode .play-btn:hover,.play-btn.focused,body.mouse-mode .grid-item-btn:hover,body.mouse-mode .settings-icon:hover{transform:translateY(-4px)!important;box-shadow:0 8px 0 #aeb2bc,0 15px 24px #0004!important;background:#fff!important}
+.play-btn:active,.grid-item-btn:active,.settings-icon:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #aeb2bc,0 4px 9px #0003!important}
+.card,.grid-item,.store-hero,.store-random-box{background-color:#1c1d22!important;border-color:#ffffff12!important;box-shadow:0 8px 22px #0003!important;transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,border-color .24s!important}
+.card.active{border-color:#d9e2f2!important;box-shadow:0 16px 30px #0005!important;transform:translateY(-10px) scale(1.035)!important}
+body.mouse-mode .card:hover:not(.active),body.mouse-mode .grid-item:hover,body.mouse-mode .store-focusable:hover{transform:translateY(-5px) scale(1.025)!important;box-shadow:0 16px 28px #0005!important;border-color:#ffffff38!important}
+#nav-modal{background:#101114!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nav-btn{background:#202126!important;border:1px solid #ffffff12!important;border-radius:14px!important;box-shadow:0 8px 22px #0004!important}
+body.mouse-mode .nav-btn:hover,.nav-btn.focused{background:#303238!important;border-color:#ffffff32!important;transform:translateY(-5px)!important;box-shadow:0 15px 28px #0005!important}
+#session-overlay{backdrop-filter:none!important}
+@media(max-width:760px){
+ .top-bar{width:132px!important;padding:16px 8px!important;gap:18px!important}
+ .tabs{gap:6px!important}
+ .tab{min-height:42px!important;padding:0 9px!important;font-size:11px!important}
+ .sys-icons{top:12px!important;right:12px!important;gap:10px!important}
+ #content-area{margin-left:132px!important;width:calc(100% - 132px)!important}
+ .game-info{padding-left:18px!important;padding-right:18px!important}
+ .carousel-container{padding-left:18px!important}
+ .section-title,.store-section-title{margin-left:18px!important}
+ .marquee-track{padding-left:18px!important}
+ .store-top-layout{margin-left:18px!important;margin-right:18px!important}
+ .main-grid{padding-left:18px!important;padding-right:18px!important}
+}
+@media(max-width:420px){.top-bar{width:116px!important;padding:12px 6px!important}.tab{font-size:10px!important;padding:0 7px!important}#content-area{margin-left:116px!important;width:calc(100% - 116px)!important}}
+</style>
+
+</body></html>';
         } else {
             source = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"></head><body>' + source + '</body></html>';
         }
