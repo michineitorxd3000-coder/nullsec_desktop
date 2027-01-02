@@ -431,6 +431,7 @@
 #store-source-menu button,#store-preset-menu button{display:block;width:100%;margin:3px 0;padding:9px;border:0;border-radius:6px;background:#263746;color:#fff;text-align:left;cursor:pointer}
 #store-source-menu .menu-title,#store-preset-menu .menu-title{padding:6px;color:#b8c5d1;font-size:10px;text-transform:uppercase;letter-spacing:1px}
 .store-preset-tag{display:inline-block;margin-top:5px;padding:3px 6px;border-radius:4px;background:#263747;color:#b8d7ff;font-size:9px}
+.store-preset-overlay{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:14px;background:rgba(7,12,20,.94);backdrop-filter:blur(8px);color:#fff;text-align:center}.store-preset-brand{font-size:clamp(18px,3vw,26px);font-weight:900;letter-spacing:4px;color:#eaf2ff}.store-preset-subtitle{font-size:9px;letter-spacing:2px;color:#9db8df}.store-preset-options{display:flex;flex-direction:column;gap:6px;width:min(100%,220px)}.store-preset-options button,.store-preset-close{width:100%;padding:9px 12px;border:1px solid #8ab4ff55;background:#1b2a40;color:#fff;font-size:10px;letter-spacing:1px;cursor:pointer}.store-preset-options button:hover,.store-preset-close:hover{background:#304b70;border-color:#8ab4ff}.store-preset-close{width:auto;padding:6px 14px;background:transparent;color:#aabbd3}
 </style>
 <style>
 /* NULLSEC MODERN APP SKIN 2027 — visual-only */
@@ -1086,7 +1087,7 @@ function shuffleStore(){storeDisplayData=buildStoreDisplayData();for(let i=store
 function hideStoreMenus(){['store-source-menu','store-preset-menu'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});}
 function showStoreSourceMenu(x,y){const el=document.getElementById('store-source-menu');el.style.display='block';el.style.left=Math.max(8,Math.min(x,innerWidth-el.offsetWidth-8))+'px';el.style.top=Math.max(8,Math.min(y,innerHeight-el.offsetHeight-8))+'px';}
 function applyStoreViewMode(mode){storeViewMode=mode;SafeStorage.local.setItem('ps_store_view_mode',mode);hideStoreMenus();if(currentTab==='store'){shuffleStore();renderMoreStore();}popMsg(mode==='combine'?'Combined games view':mode==='gn'?'GN-MATH view':'NULL-PLAY view');}
-function openStorePreset(g,x,y){const el=document.getElementById('store-preset-menu'),opts=document.getElementById('store-preset-options');opts.innerHTML='';g.variants.forEach(v=>{const b=document.createElement('button');b.textContent=v.source==='GN-MATH'?'GN-MATH':'NULL-PLAY';b.onclick=()=>{hideStoreMenus();buyStuff(v);};opts.appendChild(b);});el.style.display='block';el.style.left=Math.max(8,Math.min(x,innerWidth-el.offsetWidth-8))+'px';el.style.top=Math.max(8,Math.min(y,innerHeight-el.offsetHeight-8))+'px';}
+function openStorePreset(g,item){const host=item.querySelector('.grid-item-img-container');if(!host)return;let panel=host.querySelector('.store-preset-overlay');if(!panel){panel=document.createElement('div');panel.className='store-preset-overlay';panel.innerHTML='<div class="store-preset-brand">NULLSEC</div><div class="store-preset-subtitle">CHOOSE GAME SOURCE</div><div class="store-preset-options"></div><button type="button" class="store-preset-close">CANCEL</button>';host.appendChild(panel);panel.querySelector('.store-preset-close').onclick=e=>{e.stopPropagation();panel.style.display='none';};}const opts=panel.querySelector('.store-preset-options');opts.innerHTML='';g.variants.forEach(v=>{const owned=purchasedIds.includes(v.id);const b=document.createElement('button');b.type='button';b.textContent=(v.source==='GN-MATH'?'GN-MATH':'NULL-PLAY')+' · '+(owned?'OPEN':'GET');b.onclick=e=>{e.stopPropagation();panel.style.display='none';if(owned)runExe(v);else buyStuff(v);};opts.appendChild(b);});panel.style.display='flex';}
 document.addEventListener('click',e=>{if(!e.target.closest('#store-source-menu')&&!e.target.closest('#store-preset-menu'))hideStoreMenus();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideStoreMenus();});
 document.getElementById('store-source-menu').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b)applyStoreViewMode(b.dataset.mode);});
@@ -1790,12 +1791,12 @@ function renderMoreStore(){
  slice.forEach((g,i)=>{
   const idx=rendered+i;
   if(idx%8===0){const h=document.createElement('div');h.className='store-section-title span-full';h.textContent=STORE_CATEGORIES[(idx/8)%STORE_CATEGORIES.length];frag.appendChild(h);}
-  const item=document.createElement('div');item.className='grid-item store-focusable '+(idx&&idx%7===0?'wide':idx&&idx%11===0?'large':'');item.id='store-card-'+idx;
+  const item=document.createElement('div');item.className='grid-item store-focusable '+(idx&&idx%7===0?'wide':idx&&idx%11===0?'large':'');item.id='store-card-'+idx;item.dataset.storeId=g.id;
   let longPressTimer=null,longPressTriggered=false;
   item.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;longPressTriggered=false;longPressTimer=setTimeout(()=>{longPressTriggered=true;const grp=getStoreData().filter(v=>storeTitleKey(v.name)===storeTitleKey(g.name));if(grp.some(v=>v.source==='GN-MATH')&&grp.some(v=>v.source!=='GN-MATH'))showStoreSourceMenu(grp,e.clientX,e.clientY);},550);});
   ['pointerup','pointerleave','pointercancel'].forEach(type=>item.addEventListener(type,()=>clearTimeout(longPressTimer)));
   item.addEventListener('click',e=>{if(longPressTriggered){e.preventDefault();e.stopImmediatePropagation();longPressTriggered=false;}},true);
-  item.onclick=e=>g.isStorePreset?openStorePreset(g,e.clientX||innerWidth/2,e.clientY||innerHeight/2):buyStuff(g);
+  item.onclick=e=>{if(e.target.closest('.store-preset-overlay'))return;if(g.isStorePreset){openStorePreset(g,item);return;}if(purchasedIds.includes(g.id))runExe(g);else buyStuff(g);};
   
   item.onmouseenter=()=>{if(useMouse)storeIndex=Array.from(document.querySelectorAll('.store-focusable')).indexOf(item);};
   const tag=g.isStorePreset?'<div class="store-preset-tag">COMBINED PRESET</div>':(g.source==='GN-MATH'?'<div class="grid-item-source-label">GN-MATH</div>':'');
@@ -1868,8 +1869,7 @@ function buyStuff(g) {
     purchasedIds.push(g.id);
     saveState();
     popMsg(`${g.name} added to Library!`);
-    const sIdx = getStoreData().findIndex(x => x.id === g.id);
-    const c = document.getElementById(`store-card-${sIdx}`);
+    const c = Array.from(document.querySelectorAll('.store-focusable')).find(card => card.dataset.storeId === g.id);
     if(c) {
         const btn = c.querySelector('.grid-item-btn');
         if(btn) btn.innerText = "OPEN";
