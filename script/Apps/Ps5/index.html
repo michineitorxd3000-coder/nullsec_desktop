@@ -534,11 +534,11 @@ body.mouse-mode .play-btn:hover,.play-btn.focused{background:#b4d0ff!important;c
 <div id="app">
     <div class="top-bar">
         <div class="tabs">
-            <div class="tab active" data-id="games" data-i18n="appHome" onclick="if(window.useMouse) switchTab('games')">Home</div>
-            <div class="tab" data-id="purchased" data-i18n="appLibrary" onclick="if(window.useMouse) switchTab('purchased')">Library</div>
-            <div class="tab" data-id="sources" data-i18n="appSources" onclick="if(window.useMouse) switchTab('sources')">Sources</div>
-            <div class="tab" data-id="store" data-i18n="appStore" onclick="if(window.useMouse) switchTab('store')">Store</div>
-            <div class="tab" data-id="search" data-i18n="appSearch" onclick="if(window.useMouse) switchTab('search')"><i class="fas fa-search" style="margin-right: 6px;"></i>Search</div>
+            <div class="tab active" data-id="games" data-i18n="appHome" onclick="switchTab('games')">Home</div>
+            <div class="tab" data-id="purchased" data-i18n="appLibrary" onclick="switchTab('purchased')">Library</div>
+            <div class="tab" data-id="sources" data-i18n="appSources" onclick="switchTab('sources')">Sources</div>
+            <div class="tab" data-id="store" data-i18n="appStore" onclick="switchTab('store')">Store</div>
+            <div class="tab" data-id="search" data-i18n="appSearch" onclick="switchTab('search')"><i class="fas fa-search" style="margin-right: 6px;"></i>Search</div>
         </div>
         <div class="sys-icons">
             <button class="settings-icon" type="button" onclick="openGameSettings()" aria-label="Game settings" title="Game settings"><i class="fas fa-cog"></i></button>
