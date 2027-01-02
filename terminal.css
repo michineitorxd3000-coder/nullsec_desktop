@@ -958,3 +958,10 @@ body::after{display:none}
 /* Neutral premium typography and original slate/blue palette; no terminal-green accents. */
 .home-brand-name,.boot-logo{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif!important;font-weight:650!important;letter-spacing:-.055em!important;text-transform:lowercase!important;text-shadow:none!important;color:#f1f5fc!important}
 .home-brand-sub{font-family:Inter,'Helvetica Neue',Arial,sans-serif!important}
+
+
+/* BRANDING RESTORE — preserve original Nullsec wordmark */
+.boot-logo{color:#00ff9d!important;letter-spacing:14px!important;text-shadow:0 0 12px #00ff9d,0 0 40px rgba(0,255,157,.4)!important;font-family:'JetBrains Mono',ui-monospace,monospace!important}
+.boot-logo::before{content:"> "!important;color:#3a7a5c!important}
+.home-brand-name{font-family:'JetBrains Mono',ui-monospace,monospace!important;font-size:clamp(42px,7vw,76px)!important;font-weight:800!important;letter-spacing:3px!important;line-height:1!important;color:#7dffb0!important;text-shadow:0 0 16px rgba(0,255,157,.28)!important}
+@media(max-width:760px){.home-brand-name{font-size:clamp(40px,13vw,62px)!important}}
